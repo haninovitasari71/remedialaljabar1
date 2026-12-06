@@ -4,15 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Asesmen Aljabar - Kelas 9</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- KaTeX untuk merender rumus matematika -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
 
     <style>
-        /* Mencegah blokir teks, salin, dan menu tahan lama di HP */
         body {
             -webkit-user-select: none;
             -moz-user-select: none;
@@ -21,13 +18,9 @@
             -webkit-touch-callout: none;
             overscroll-behavior-y: contain;
         }
-
-        /* Menyembunyikan konten jika halaman dicetak / di-PDF-kan */
         @media print {
             body { display: none !important; }
         }
-
-        /* Efek buram saat siswa keluar fokus / mencoba screenshot */
         .privacy-blur {
             filter: blur(18px);
             pointer-events: none;
@@ -37,7 +30,7 @@
 <body class="bg-slate-100 text-slate-800 font-sans antialiased">
 
     <!-- LAYAR PERINGATAN PELANGGARAN -->
-    <div id="warning-modal" class="fixed inset-0 z-50 hidden bg-red-900/95 text-white flex flex-col items-center justify-center p-6 text-center">
+    <div id="warning-modal" style="display: none;" class="fixed inset-0 z-50 bg-red-900/95 text-white flex flex-col items-center justify-center p-6 text-center">
         <div class="bg-white text-red-700 w-16 h-16 rounded-full flex items-center justify-center text-3xl font-bold mb-4 shadow-lg">!</div>
         <h2 class="text-2xl font-bold mb-2">Peringatan Keamanan!</h2>
         <p id="warning-text" class="text-red-100 mb-6 text-sm leading-relaxed">
@@ -46,7 +39,7 @@
         <div class="bg-red-800 px-4 py-2 rounded-lg mb-6 text-sm font-semibold">
             Pelanggaran: <span id="violation-count">0</span> / 2
         </div>
-        <button onclick="resumeExam()" class="bg-white text-red-800 font-bold py-3 px-8 rounded-xl shadow-md active:scale-95 transition">
+        <button type="button" onclick="resumeExam()" class="bg-white text-red-800 font-bold py-3 px-8 rounded-xl shadow-md active:scale-95 transition">
             Kembali ke Ujian
         </button>
     </div>
@@ -78,7 +71,7 @@
                     <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Kelas</label>
                     <input type="text" id="student-class" placeholder="Contoh: 9A" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 text-sm">
                 </div>
-                <button onclick="startExam()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl shadow-md active:scale-95 transition mt-2">
+                <button type="button" onclick="startExam()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl shadow-md active:scale-95 transition mt-2 cursor-pointer">
                     Mulai Mengerjakan
                 </button>
             </div>
@@ -86,8 +79,7 @@
     </div>
 
     <!-- HALAMAN 2: AREA UJIAN -->
-    <div id="exam-screen" class="hidden min-h-screen flex flex-col max-w-lg mx-auto bg-white shadow-sm">
-        <!-- Header Sticky -->
+    <div id="exam-screen" style="display: none;" class="min-h-screen flex flex-col max-w-lg mx-auto bg-white shadow-sm">
         <header class="sticky top-0 z-20 bg-slate-900 text-white px-4 py-3 flex items-center justify-between shadow">
             <div>
                 <p id="header-name" class="text-xs font-semibold text-slate-300 truncate max-w-[160px]">Siswa</p>
@@ -103,12 +95,8 @@
             </div>
         </header>
 
-        <!-- Navigasi Nomor Cepat (Scroll Horizontal) -->
-        <div id="nav-pills" class="flex gap-1.5 overflow-x-auto p-3 bg-slate-50 border-b border-slate-200">
-            <!-- Diisi oleh JS -->
-        </div>
+        <div id="nav-pills" class="flex gap-1.5 overflow-x-auto p-3 bg-slate-50 border-b border-slate-200"></div>
 
-        <!-- Konten Soal -->
         <main id="question-container" class="flex-1 p-5 overflow-y-auto">
             <div class="mb-5">
                 <span class="inline-block bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-1 rounded mb-3">
@@ -117,27 +105,24 @@
                 <div id="q-text" class="text-base leading-relaxed font-medium text-slate-900"></div>
             </div>
 
-            <div id="options-container" class="space-y-3">
-                <!-- Pilihan jawaban diisi oleh JS -->
-            </div>
+            <div id="options-container" class="space-y-3"></div>
         </main>
 
-        <!-- Footer Navigasi -->
         <footer class="sticky bottom-0 bg-white border-t border-slate-200 p-4 flex items-center justify-between gap-3">
-            <button id="btn-prev" onclick="prevQuestion()" class="flex-1 py-3 px-4 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm disabled:opacity-40 active:scale-95 transition">
+            <button type="button" id="btn-prev" onclick="prevQuestion()" class="flex-1 py-3 px-4 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm disabled:opacity-40 active:scale-95 transition">
                 Sebelumnya
             </button>
-            <button id="btn-next" onclick="nextQuestion()" class="flex-1 py-3 px-4 rounded-xl bg-blue-600 text-white font-bold text-sm active:scale-95 transition">
+            <button type="button" id="btn-next" onclick="nextQuestion()" class="flex-1 py-3 px-4 rounded-xl bg-blue-600 text-white font-bold text-sm active:scale-95 transition">
                 Selanjutnya
             </button>
-            <button id="btn-submit" onclick="confirmSubmit()" class="hidden flex-1 py-3 px-4 rounded-xl bg-emerald-600 text-white font-bold text-sm active:scale-95 transition">
+            <button type="button" id="btn-submit" onclick="confirmSubmit()" style="display: none;" class="flex-1 py-3 px-4 rounded-xl bg-emerald-600 text-white font-bold text-sm active:scale-95 transition">
                 Selesai & Kumpulkan
             </button>
         </footer>
     </div>
 
     <!-- HALAMAN 3: HASIL UJIAN -->
-    <div id="result-screen" class="hidden min-h-screen flex items-center justify-center p-4">
+    <div id="result-screen" style="display: none;" class="min-h-screen flex items-center justify-center p-4">
         <div class="bg-white w-full max-w-md rounded-2xl shadow-lg p-6 border border-slate-200 text-center">
             <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl font-bold">
                 ✓
@@ -156,110 +141,133 @@
             </div>
 
             <p id="res-note" class="text-xs text-slate-500 mb-4"></p>
-            <button onclick="copyResult()" class="w-full bg-slate-900 text-white font-bold py-3 rounded-xl text-sm active:scale-95 transition">
+            <button type="button" onclick="copyResult()" class="w-full bg-slate-900 text-white font-bold py-3 rounded-xl text-sm active:scale-95 transition">
                 Salin Bukti Hasil untuk Dikirim ke Guru
             </button>
         </div>
     </div>
 
     <script>
-        // BANK SOAL ALJABAR (20 SOAL)
+        // ==========================================
+        // DAFTAR 20 SOAL ALJABAR & KUNCI JAWABAN
+        // (Index answer: 0=A, 1=B, 2=C, 3=D)
+        // ==========================================
         const questions = [
+            // Soal 1
             {
                 q: "Hasil dari $(4x - 5y) \\cdot 3x$ adalah . . . .",
                 options: ["$12x^2 - 15y$", "$12x^2 - 5xy$", "$12x^2 - 15xy$", "$7x^2 - 15xy$"],
                 answer: 2
             },
+            // Soal 2
             {
                 q: "Hasil dari $(6p - 4q) \\cdot (-2p)$ adalah . . . .",
                 options: ["$-12p^2 - 8pq$", "$-12p^2 + 8pq$", "$12p^2 - 8pq$", "$-12p^2 + 8q$"],
                 answer: 1
             },
+            // Soal 3
             {
                 q: "Bentuk sederhana dari $(18a + 24b) : 6$ adalah . . . .",
                 options: ["$3a + 4b$", "$3a + 24b$", "$12a + 18b$", "$6a + 8b$"],
                 answer: 0
             },
+            // Soal 4
             {
                 q: "Hasil pembagian dari $(15x^2y - 10xy^2) : 5xy$ adalah . . . .",
                 options: ["$3x - 2y$", "$3xy - 2xy$", "$10x - 5y$", "$3x^2 - 2y^2$"],
                 answer: 0
             },
+            // Soal 5
             {
                 q: "Hasil penjabaran dari $(x - 4)(3x + 2)$ adalah . . . .",
                 options: ["$3x^2 - 10x - 8$", "$3x^2 + 10x - 8$", "$3x^2 - 14x - 8$", "$3x^2 - 10x + 8$"],
                 answer: 0
             },
+            // Soal 6
             {
                 q: "Hasil penjabaran dari $(2x + 5)(3x - 4)$ adalah . . . .",
                 options: ["$6x^2 + 7x - 20$", "$6x^2 - 7x - 20$", "$6x^2 + 23x - 20$", "$6x^2 - 23x + 20$"],
                 answer: 0
             },
+            // Soal 7
             {
                 q: "Bentuk umum dari persamaan kuadrat $(3x + 4)^2$ yaitu . . . .",
                 options: ["$9x^2 + 16$", "$9x^2 + 12x + 16$", "$9x^2 + 24x + 16$", "$6x^2 + 24x + 16$"],
                 answer: 2
             },
+            // Soal 8
             {
                 q: "Hasil pengkuadratan dari $(4x - 3)^2$ adalah . . . .",
                 options: ["$16x^2 - 9$", "$16x^2 + 9$", "$16x^2 - 12x + 9$", "$16x^2 - 24x + 9$"],
                 answer: 3
             },
+            // Soal 9
             {
                 q: "Bentuk sederhana dari $(x - 4)^2 + 5x - 6$ adalah . . . .",
                 options: ["$x^2 - 3x + 10$", "$x^2 - 3x - 22$", "$x^2 + 5x + 10$", "$x^2 - 13x + 10$"],
                 answer: 0
             },
+            // Soal 10
             {
                 q: "Bentuk sederhana dari $(2x + 3)^2 - 7x + 1$ adalah . . . .",
                 options: ["$4x^2 + 5x + 10$", "$4x^2 - 7x + 10$", "$4x^2 + 19x + 10$", "$2x^2 + 5x + 10$"],
                 answer: 0
             },
+            // Soal 11
             {
                 q: "Faktor dari $8x^2y - 24xy^2$ yaitu . . . .",
                 options: ["$8xy(x - 3y)$", "$4xy(2x - 4y)$", "$8xy(x - y)$", "$8x(xy - 3y^2)$"],
                 answer: 0
             },
+            // Soal 12
             {
                 q: "Faktor dari $(12p^2q - 18pq^2)$ adalah . . . .",
                 options: ["$6pq(2p - 3q)$", "$3pq(4p - 9q)$", "$6pq(2p + 3q)$", "$2pq(6p - 8q)$"],
                 answer: 0
             },
+            // Soal 13
             {
                 q: "Faktor dari bentuk kuadrat $x^2 + 9x + 20$ adalah . . . .",
                 options: ["$(x + 4)(x + 5)$", "$(x - 4)(x - 5)$", "$(x + 2)(x + 10)$", "$(x - 4)(x + 5)$"],
                 answer: 0
             },
+            // Soal 14
             {
                 q: "Faktor dari bentuk kuadrat $x^2 - 2x - 24$ adalah . . . .",
                 options: ["$(x - 6)(x + 4)$", "$(x + 6)(x - 4)$", "$(x - 8)(x + 3)$", "$(x - 12)(x + 2)$"],
                 answer: 0
             },
+            // Soal 15
             {
                 q: "Salah satu faktor dari $6x^2 + 11x - 10$ yaitu . . . .",
                 options: ["$3x - 2$", "$3x + 2$", "$2x - 5$", "$6x - 5$"],
                 answer: 0
             },
+            // Soal 16
             {
                 q: "Salah satu faktor dari $9x^2 - 25$ adalah . . . .",
                 options: ["$3x - 5$", "$9x - 5$", "$3x - 25$", "$x - 5$"],
                 answer: 0
             },
+            // Soal 17
             {
                 q: "Langkah mengerjakan perhitungan $75^2 - 25^2$ dengan menggunakan pemfaktoran yaitu . . . .",
                 options: ["$(75 + 25) \\times (75 - 25)$", "$(75 \\times 75) - (25 \\times 25)$", "$(75 - 25)^2$", "$(75 \\times 25) - (75 \\times 25)$"],
                 answer: 0
             },
+            // Soal 18
             {
                 q: "Nilai dari $82^2 - 18^2$ jika dihitung menggunakan sifat pemfaktoran selisih dua kuadrat adalah . . . .",
                 options: ["$6.400$", "$6.200$", "$5.400$", "$10.000$"],
                 answer: 0
             },
+            // Soal 19
             {
                 q: "Sebuah kebun berbentuk persegi panjang dengan panjang $(4x + 3)$ meter dan lebar $(2x - 1)$ meter. Luas kebun tersebut dalam $x$ adalah . . . meter persegi.",
                 options: ["$8x^2 + 2x - 3$", "$8x^2 - 2x - 3$", "$8x^2 + 10x - 3$", "$6x^2 + 2x - 3$"],
                 answer: 0
             },
+            // Soal 20
             {
                 q: "Sebuah ubin berbentuk persegi memiliki panjang sisi $(3x - 2)$ cm. Luas permukaan ubin tersebut dinyatakan dalam $x$ adalah . . . $\\text{cm}^2$.",
                 options: ["$9x^2 - 12x + 4$", "$9x^2 - 4$", "$9x^2 + 12x + 4$", "$6x^2 - 12x + 4$"],
@@ -267,19 +275,20 @@
             }
         ];
 
-        // VARIABEL STATE UJIAN
+        // ==========================================
+        // LOGIKA SISTEM UJIAN & ANTI-CURANG
+        // ==========================================
         let currentIndex = 0;
         let userAnswers = new Array(questions.length).fill(null);
         let isExamActive = false;
         let violations = 0;
         const MAX_VIOLATIONS = 2;
-        let timeLeft = 40 * 60; // 40 menit
+        let timeLeft = 40 * 60;
         let timerInterval;
         let studentName = "";
         let studentClass = "";
         let resultSummaryText = "";
 
-        // MEMULAI UJIAN
         function startExam() {
             studentName = document.getElementById('student-name').value.trim();
             studentClass = document.getElementById('student-class').value.trim();
@@ -289,17 +298,18 @@
                 return;
             }
 
-            // Aktifkan Fullscreen (jika didukung browser HP)
-            const elem = document.documentElement;
-            if (elem.requestFullscreen) {
-                elem.requestFullscreen().catch(() => {});
-            } else if (elem.webkitRequestFullscreen) {
-                elem.webkitRequestFullscreen();
-            }
+            try {
+                const elem = document.documentElement;
+                if (elem.requestFullscreen) {
+                    elem.requestFullscreen().catch(() => {});
+                } else if (elem.webkitRequestFullscreen) {
+                    elem.webkitRequestFullscreen();
+                }
+            } catch (e) {}
 
             document.getElementById('header-name').textContent = `${studentName} (${studentClass})`;
-            document.getElementById('start-screen').classList.add('hidden');
-            document.getElementById('exam-screen').classList.remove('hidden');
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('exam-screen').style.display = 'flex';
 
             isExamActive = true;
             buildNavPills();
@@ -307,7 +317,6 @@
             startTimer();
         }
 
-        // TIMER HITUNG MUNDUR
         function startTimer() {
             timerInterval = setInterval(() => {
                 timeLeft--;
@@ -323,12 +332,12 @@
             }, 1000);
         }
 
-        // RENDER NAVIGASI NOMOR
         function buildNavPills() {
             const container = document.getElementById('nav-pills');
             container.innerHTML = '';
             questions.forEach((_, idx) => {
                 const btn = document.createElement('button');
+                btn.type = 'button';
                 btn.id = `pill-${idx}`;
                 btn.textContent = idx + 1;
                 btn.onclick = () => renderQuestion(idx);
@@ -351,7 +360,6 @@
             });
         }
 
-        // RENDER SOAL & PILIHAN
         function renderQuestion(index) {
             currentIndex = index;
             const qObj = questions[index];
@@ -367,6 +375,7 @@
             qObj.options.forEach((optText, optIdx) => {
                 const isSelected = userAnswers[index] === optIdx;
                 const btn = document.createElement('button');
+                btn.type = 'button';
                 btn.onclick = () => selectOption(optIdx);
                 btn.className = `w-full text-left p-4 rounded-xl border-2 transition flex items-center gap-3 active:scale-[0.99] ${
                     isSelected 
@@ -383,26 +392,26 @@
                 optContainer.appendChild(btn);
             });
 
-            // Atur tombol navigasi bawah
             document.getElementById('btn-prev').disabled = (index === 0);
             if (index === questions.length - 1) {
-                document.getElementById('btn-next').classList.add('hidden');
-                document.getElementById('btn-submit').classList.remove('hidden');
+                document.getElementById('btn-next').style.display = 'none';
+                document.getElementById('btn-submit').style.display = 'block';
             } else {
-                document.getElementById('btn-next').classList.remove('hidden');
-                document.getElementById('btn-submit').classList.add('hidden');
+                document.getElementById('btn-next').style.display = 'block';
+                document.getElementById('btn-submit').style.display = 'none';
             }
 
             updateNavPills();
 
-            // Render rumus KaTeX
-            renderMathInElement(document.getElementById('question-container'), {
-                delimiters: [
-                    {left: '$$', right: '$$', display: true},
-                    {left: '$', right: '$', display: false}
-                ],
-                throwOnError: false
-            });
+            if (typeof renderMathInElement === 'function') {
+                renderMathInElement(document.getElementById('question-container'), {
+                    delimiters: [
+                        {left: '$$', right: '$$', display: true},
+                        {left: '$', right: '$', display: false}
+                    ],
+                    throwOnError: false
+                });
+            }
         }
 
         function selectOption(optIdx) {
@@ -428,7 +437,6 @@
             }
         }
 
-        // SISTEM ANTI-CURANG (DETEKSI PINDAH TAB / BLUR / SCREENSHOT)
         function triggerViolation(reason) {
             if (!isExamActive) return;
 
@@ -438,25 +446,26 @@
             document.getElementById('exam-screen').classList.add('privacy-blur');
 
             if (violations >= MAX_VIOLATIONS) {
-                document.getElementById('warning-modal').classList.add('hidden');
+                document.getElementById('warning-modal').style.display = 'none';
                 finishExam(`Diskualifikasi otomatis: Melampaui batas pelanggaran (${reason}).`);
             } else {
                 document.getElementById('warning-text').textContent = 
                     `Terdeteksi: ${reason}. Jika terjadi sekali lagi, ujian akan otomatis terkunci dan dikumpulkan!`;
-                document.getElementById('warning-modal').classList.remove('hidden');
+                document.getElementById('warning-modal').style.display = 'flex';
             }
         }
 
         function resumeExam() {
-            document.getElementById('warning-modal').classList.add('hidden');
+            document.getElementById('warning-modal').style.display = 'none';
             document.getElementById('exam-screen').classList.remove('privacy-blur');
-            const elem = document.documentElement;
-            if (elem.requestFullscreen && !document.fullscreenElement) {
-                elem.requestFullscreen().catch(() => {});
-            }
+            try {
+                const elem = document.documentElement;
+                if (elem.requestFullscreen && !document.fullscreenElement) {
+                    elem.requestFullscreen().catch(() => {});
+                }
+            } catch (e) {}
         }
 
-        // Event Listener Keamanan
         document.addEventListener("visibilitychange", () => {
             if (document.hidden && isExamActive) {
                 triggerViolation("Berpindah tab atau meminimalkan browser");
@@ -469,7 +478,6 @@
             }
         });
 
-        // Blokir klik kanan & pintasan keyboard
         document.addEventListener('contextmenu', event => event.preventDefault());
         document.addEventListener('keydown', (e) => {
             if (!isExamActive) return;
@@ -479,18 +487,45 @@
             }
         });
 
-        // SELESAI & HITUNG SKOR
         function finishExam(note) {
             isExamActive = false;
             clearInterval(timerInterval);
             document.getElementById('exam-screen').classList.remove('privacy-blur');
-            document.getElementById('warning-modal').classList.add('hidden');
-            document.getElementById('exam-screen').classList.add('hidden');
-            document.getElementById('result-screen').classList.remove('hidden');
+            document.getElementById('warning-modal').style.display = 'none';
+            document.getElementById('exam-screen').style.display = 'none';
+            document.getElementById('result-screen').style.display = 'flex';
 
-            if (document.fullscreenElement) {
-                document.exitFullscreen().catch(() => {});
-            }
+            try {
+                if (document.fullscreenElement) {
+                    document.exitFullscreen().catch(() => {});
+                }
+            } catch (e) {}
 
             let correct = 0;
-            questions.for
+            questions.forEach((q, idx) => {
+                if (userAnswers[idx] === q.answer) correct++;
+            });
+
+            const wrong = questions.length - correct;
+            const score = Math.round((correct / questions.length) * 100);
+
+            document.getElementById('res-identity').textContent = `${studentName} • Kelas ${studentClass}`;
+            document.getElementById('res-score').textContent = score;
+            document.getElementById('res-correct').textContent = correct;
+            document.getElementById('res-wrong').textContent = wrong;
+            document.getElementById('res-violations').textContent = violations;
+            document.getElementById('res-note').textContent = note;
+
+            resultSummaryText = `*HASIL ASESMEN ALJABAR KELAS 9*\nNama: ${studentName}\nKelas: ${studentClass}\nNilai: *${score}*\nBenar: ${correct} | Salah: ${wrong}\nPelanggaran Keluar Layar: ${violations}x\nStatus: ${note}`;
+        }
+
+        function copyResult() {
+            navigator.clipboard.writeText(resultSummaryText).then(() => {
+                alert("Bukti hasil berhasil disalin! Silakan tempel (Paste) dan kirim ke WhatsApp guru.");
+            }).catch(() => {
+                alert("Gagal menyalin otomatis. Silakan catat nilai Anda.");
+            });
+        }
+    </script>
+</body>
+</html>
